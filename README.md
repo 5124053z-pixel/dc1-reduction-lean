@@ -33,8 +33,11 @@ lake exe cache get
 lake build DC1
 ```
 
-`lake build DC1` builds the main theorem and everything it imports. On a machine with little
-virtual memory, run at most two builds at a time (`tools/lbuild.sh` enforces this).
+`lake build DC1` builds the main theorem and everything it imports. A build from scratch
+compiles `algebraic-analysis` and all 246 files of `DC1/`. On a machine with little virtual
+memory, a build can fail with `failed to read file '….olean'`; rerunning `lake build DC1`
+continues from the files already built. Run at most one or two builds at a time
+(`tools/lbuild.sh` enforces two).
 
 ## Layout
 

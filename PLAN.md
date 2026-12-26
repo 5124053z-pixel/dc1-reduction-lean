@@ -54,5 +54,18 @@ Status legend: [DONE] no `sorry`, standard axioms only; [STMT] statement compile
   `DC1/Found/Gen.lean`; API theorems are the primed theorems of `DC1/Found/{Basic,VR,Low,Final}.lean`.
   `#print axioms` of ιR_injective, vD_mul, ν0D_mul, exists_rep: propext, Classical.choice, Quot.sound.
 
-Every cited input that is not proved in Lean is a named hypothesis in the statement of
-`dc1_of_G3`, never an `axiom`.
+- 2026-12-26 evening: **closed.** `lake build DC1.Main` succeeds and
+  `#print axioms DC1.dixmierOne_of_G3` gives `[propext, Classical.choice, Quot.sound]`.
+  Final wiring in `DC1/H1/Main.lean` (proof body only): one root via
+  `H1Skew.onerootdesc_gauge'` + `H1C.onerootdesc_exit'`; cyclic via `H1Cyc.cyclic_gauge''`
+  (`DC1/H1/CyclicUse.lean`) + `H1C.cyclic_exit'`; case (A) via `H1B.caseA_steps_core'`.
+  The stubs could not be replaced in place because of import cycles
+  (H1G/H1C/H1B import `DC1.H1.Descent`).
+- 2026-12-26 evening: cleanup. Deleted the 42 declarations that are unused by the main theorem
+  and depend on `sorry` (36 interface stubs superseded by primed proofs, and 6 old assemblies
+  that used them), found by a Lean script (constants not reachable from
+  `DC1.dixmierOne_of_G3` whose value uses `sorry`, closed under use). Deleted the orphan stub file
+  `DC1/Reduction/GGV.lean`. Result: no `sorry` under `DC1/`; all 246 files compile.
+
+The main theorem has the single hypothesis `G3`; no cited input is assumed, and there is no
+`axiom` declaration.
